@@ -41,6 +41,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GH_SEARCH_TOKEN: ${{ secrets.GH_SEARCH_TOKEN }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_MAX_PER_RUN: ${{ vars.LLM_MAX_PER_RUN }}
       - name: Export only
         if: ${{ inputs.export_only }}
         run: python -m collector --export-only

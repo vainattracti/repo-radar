@@ -6,6 +6,7 @@ import yaml
 
 from .github import GitHub, collect
 from .storage import connect, export, ingest, snapshot
+from .summaries import refresh
 
 
 def main():
@@ -34,6 +35,7 @@ def main():
                 db.execute("UPDATE repos SET seen_at='' WHERE seen_at=?", (day.isoformat(),))
                 ingest(db, items, day)
                 snapshot(db, day)
+                refresh(db, api, cfg, day)
             print(f"Запросов к GitHub: {api.requests}")
         count = export(db, args.output, cfg)
         print(f"Экспортировано {count} проектов в {args.output}")
