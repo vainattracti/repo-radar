@@ -20,3 +20,4 @@ coverage/
 .idea/
 public/repos.json
 public/*.tmp
+RepoRadar.html
