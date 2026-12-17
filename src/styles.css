@@ -152,6 +152,7 @@ body:has(dialog[open]){overflow:hidden}
 .badges{margin-top:11px}.badges>span{border-radius:6px;gap:4px;padding:3px 7px;font-size:11.5px;font-weight:570}
 .new{background:var(--lilac);color:var(--brand)}
 .trending{background:#e2f9ed;color:#0d7954}
+.delta{background:var(--soft);color:var(--body)}
 .tags{margin-top:auto;gap:6px;overflow:hidden;min-height:26px}
 .tags>*{padding:5px 9px;font-size:12px;line-height:1.25;color:var(--body);background:var(--soft);border-radius:7px;white-space:nowrap;min-width:0;display:block;text-overflow:ellipsis;overflow:hidden;max-width:49%;position:relative;z-index:2}
 .tags span{flex:none}

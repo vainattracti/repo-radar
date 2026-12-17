@@ -5,7 +5,7 @@ from pathlib import Path
 import yaml
 
 from .github import GitHub, collect
-from .storage import connect, export, ingest
+from .storage import connect, export, ingest, snapshot
 
 
 def main():
@@ -33,6 +33,7 @@ def main():
             with db:
                 db.execute("UPDATE repos SET seen_at='' WHERE seen_at=?", (day.isoformat(),))
                 ingest(db, items, day)
+                snapshot(db, day)
             print(f"Запросов к GitHub: {api.requests}")
         count = export(db, args.output, cfg)
         print(f"Экспортировано {count} проектов в {args.output}")

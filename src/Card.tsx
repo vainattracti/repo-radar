@@ -69,9 +69,10 @@ export function Card({repo:r,asOf,saved,onSave,discover,setTopic}:Props) {
         <span className="stars" title={r.stars.toLocaleString('ru-RU')+' звёзд'}><Star size={16} fill="#ffbc26" stroke="#efa719"/>{stars(r.stars)}</span>
         {r.language && <span className="language"><i style={{background:langColors[r.language]??'#828ba2'}}/>{r.language}</span>}
       </div>
-      {(fresh || trending) && <div className="badges flex flex-wrap gap-1.5">
+      {(fresh || trending || r.growth_30d!=null) && <div className="badges flex flex-wrap gap-1.5">
         {fresh && <span className="new">Новое</span>}
         {trending && <span className="trending"><TrendingUp size={13}/> Растёт +{r.growth_7d!.toLocaleString('ru-RU')} за неделю</span>}
+        {r.growth_30d!=null && <span className={r.growth_30d>0?'trending':'delta'}>{r.growth_30d>0?'+':''}{r.growth_30d.toLocaleString('ru-RU')} за 30 дней</span>}
       </div>}
       <div className="description">
         <p><b>Что это</b> {r.what}</p>

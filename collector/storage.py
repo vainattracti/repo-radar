@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -90,8 +91,12 @@ def export(db, path: Path, cfg):
     latest = db.execute("SELECT max(seen_at) FROM repos").fetchone()[0]
     if not latest:
         raise ValueError("Пустая база. Сначала запустите сбор.")
-    rows = db.execute("""SELECT r.*, s.what, s.why, s.category, s.source_hash
+    rows = db.execute("""SELECT r.*, s.what, s.why, s.category, s.source_hash,
+        now.stars - week.stars AS growth_7d, now.stars - month.stars AS growth_30d
         FROM repos r LEFT JOIN summaries s ON s.repo_id=r.id
+        LEFT JOIN star_snapshots now ON now.repo_id=r.id AND now.date=r.seen_at
+        LEFT JOIN star_snapshots week ON week.repo_id=r.id AND week.date=date(r.seen_at,'-7 days')
+        LEFT JOIN star_snapshots month ON month.repo_id=r.id AND month.date=date(r.seen_at,'-30 days')
         WHERE r.archived=0 AND r.fork=0 AND r.seen_at=? ORDER BY r.stars DESC, r.id""", (latest,))
     result = []
     for row in rows:
@@ -112,3 +117,14 @@ def export(db, path: Path, cfg):
                    encoding="utf-8")
     tmp.replace(path)
     return len(result)
+
+
+def snapshot(db, day: date):
+    """Last successful observation of the UTC day wins, with no interpolation."""
+    db.execute("""INSERT INTO star_snapshots(repo_id, date, stars)
+        SELECT id, seen_at, stars FROM repos WHERE seen_at=? AND archived=0 AND fork=0
+        ON CONFLICT(repo_id,date) DO UPDATE SET stars=excluded.stars""", (day.isoformat(),))
+    db.execute("DELETE FROM star_snapshots WHERE date < ?", ((day-timedelta(days=90)).isoformat(),))
+    db.execute("DELETE FROM repos WHERE seen_at < ? AND NOT EXISTS "
+               "(SELECT 1 FROM star_snapshots WHERE repo_id=repos.id)",
+               ((day-timedelta(days=90)).isoformat(),))
