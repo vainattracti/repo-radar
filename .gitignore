@@ -1,0 +1,22 @@
+# Local state and secrets
+.env*
+*.pem
+*.key
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db*
+data/
+state/
+node_modules/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+.DS_Store
+.vscode/
+.idea/
+public/repos.json
+public/*.tmp

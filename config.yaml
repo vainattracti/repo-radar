@@ -1,0 +1,15 @@
+# Запросы чередуются, чтобы большая тема не вытеснила остальные.
+topics:
+  self-hosted: Свой сервер
+  automation: Автоматизация
+  developer-tools: Разработка
+  ai-agents: ИИ и модели
+  data-visualization: Данные
+  design: Дизайн
+  productivity: Продуктивность
+  database: Базы данных
+  terminal: Терминал
+  web-development: Веб-разработка
+languages: [Python, TypeScript, JavaScript, Go, Rust, Java, "C++", Kotlin]
+sample_size: 200
+new_share: 0.30
